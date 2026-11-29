@@ -386,7 +386,7 @@ C.push(P(`On an islanded IEEE 33-bus feeder with a published diesel machine and 
 
 // =================================================================== back matter
 C.push(H1("Acknowledgements"));
-C.push(P("This work was supported by the Vidhetbundit Scholarship, Suranaree University of Technology, Thailand. ", TODO("confirm funding statement")));
+C.push(P("This work was supported by the Vidhetbundit Scholarship, Suranaree University of Technology, Thailand."));
 C.push(H1("Data and Code Availability"));
 C.push(P("The code, configuration files, input data and the scripts that reproduce every table and figure are available at ", TODO("public GitHub URL or Zenodo DOI"), ". ERA5 data: Copernicus Climate Change Service; solar data: NASA POWER Project; load data: EGAT system data [", String(order.indexOf("egat") + 1), "]."));
 C.push(H1("References"));
@@ -404,10 +404,12 @@ C.push(...REFP);
 const AI = (...parts) => new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 100 }, children: runs(parts, 16) });
 C.push(H1("Authors’ information"));
 C.push(AI({ t: "1", sup: true }, "School of Electrical Engineering, Institute of Engineering, Suranaree University of Technology, 111 University Avenue, Suranaree Sub-district, Mueang Nakhon Ratchasima District, Nakhon Ratchasima 30000, Thailand."));
-C.push(AI("Corresponding author: Anant Oonsivilai, E-mail: ", TODO("corresponding author e-mail")));
+// e-mail kept out of the repository: set CORR_EMAIL when building (e.g. CORR_EMAIL=name@example.com node paper/make_irea_33bus.js)
+C.push(AI("Corresponding author: Muhammad Binyameen Khan, E-mail: ", process.env.CORR_EMAIL ? process.env.CORR_EMAIL : TODO("e-mail: build with CORR_EMAIL set"), ", postal address as in affiliation 1."));
 C.push(AI(TODO("insert a passport-size photograph before each biography")));
-C.push(AI({ t: "Muhammad Binyameen Khan ", b: true }, "received his bachelor’s degree in Electrical Engineering from ISRA University, Islamabad, Pakistan, and is currently pursuing the M.Sc. degree in Electrical Engineering at Suranaree University of Technology, Thailand. ", TODO("complete as in the IREA manuscript")));
-C.push(AI({ t: "Anant Oonsivilai ", b: true }, "received the B.Eng. degree in Electrical Engineering from Khon Kaen University, Thailand, the M.Eng. degree in Electrical Engineering from King Mongkut’s University of Technology North Bangkok, Thailand, and the Ph.D. degree in Electrical and Computer Engineering from Dalhousie University, Canada. He is an Associate Professor at Suranaree University of Technology. ", TODO("complete as in the IREA manuscript")));
+const BIO = (b) => { const [n1, n2, ...rest] = b.split(" "); const n = n1 === "Muhammad" ? 3 : 2; const w = b.split(" "); return AI({ t: w.slice(0, n).join(" ") + " ", b: true }, w.slice(n).join(" ")); };
+C.push(BIO("Muhammad Binyameen Khan received his bachelor’s degree in Electrical Engineering from ISRA University, Islamabad, Pakistan, and is currently pursuing the M.Sc. degree in Electrical Engineering at Suranaree University of Technology, Thailand. He has more than three years of field experience in solar PV installation and grid-connected inverter systems. His research interests include deep reinforcement learning for power systems, grid-forming converter control and virtual inertia in low-inertia microgrids."));
+C.push(BIO("Anant Oonsivilai received the B.Eng. degree in Electrical Engineering from Khon Kaen University, Thailand, the M.Eng. degree in Electrical Engineering from King Mongkut’s University of Technology North Bangkok, Thailand, and the Ph.D. degree in Electrical and Computer Engineering from Dalhousie University, Canada. He is currently an Associate Professor at Suranaree University of Technology and a Senior Fellow of the Higher Education Academy (SFHEA). His research interests include electrical power systems, renewable energy, artificial intelligence, dynamic and stability analysis, and optimization."));
 
 // ---------- title block ----------
 const CHECK = [
@@ -416,7 +418,7 @@ const CHECK = [
   "Direction-aware baseline: check the rule against Li et al., IEEE Trans. Energy Convers. 32(1), 2017 (Section V.1); fuzzy baseline: replace the generic rule base by a published rule table if available.",
   "Add the last page of Mahtani et al. (IEEE Trans. Ind. Appl. 61(3), 2025) and complete the OpenDER reference.",
   "Update the status of the three earlier papers of the authors in the references.",
-  "Add the public code and data link, the corresponding author's e-mail, the funding statement, photographs and full biographies.",
+  "Add the public code and data link and the photographs of both authors.",
   "Check the IREA author guidelines for the page limit, figure resolution and reference style.",
 ];
 const HEAD = [
