@@ -51,9 +51,9 @@ const REF = {
   alipoor: "J. Alipoor, Y. Miura and T. Ise, “Power system stabilization using virtual synchronous generator with alternating moment of inertia,” IEEE J. Emerg. Sel. Topics Power Electron., vol. 3, no. 2, pp. 451–458, 2015, doi: 10.1109/JESTPE.2014.2362530.",
   li17: "D. Li, Q. Zhu, S. Lin and X. Y. Bian, “A self-adaptive inertia and damping combination control of VSG to support frequency stability,” IEEE Trans. Energy Convers., vol. 32, no. 1, pp. 397–398, 2017, doi: 10.1109/TEC.2016.2623982.",
   shi: "T. Shi and J. Sun, “Research on adaptive optimal control strategy of virtual synchronous generator inertia and damping parameters,” IET Power Electron., vol. 17, no. 1, pp. 121–133, 2024, doi: 10.1049/pel2.12620.",
-  han: "J. Han et al., “Adaptive VSG control strategy considering energy storage SOC constraints,” Front. Energy Res., vol. 11, 1278648, 2023.",
+  han: "J. Han, X. Feng, H. Zhao, P. Hu and C. He, “Adaptive VSG control strategy considering energy storage SOC constraints,” Front. Energy Res., vol. 11, 1278648, 2023, doi: 10.3389/fenrg.2023.1278648.",
   afifi: "M. A. Afifi, M. I. Marei and A. M. Mohamad, “Reinforcement learning approach with deep deterministic policy gradient DDPG-controlled virtual synchronous generator for an islanded microgrid,” in Proc. 24th Int. Middle East Power System Conf. (MEPCON), 2023.",
-  lu: "C. Lu and X. Zhuan, “Adaptive control for virtual synchronous generator parameters based on soft actor critic,” Sensors, vol. 24, no. 7, 2035, 2024.",
+  lu: "C. Lu and X. Zhuan, “Adaptive control for virtual synchronous generator parameters based on soft actor critic,” Sensors, vol. 24, no. 7, 2035, 2024, doi: 10.3390/s24072035.",
   egbomwan: "O. E. Egbomwan, S. Liu and H. Chaoui, “Twin delayed deep deterministic policy gradient (TD3) based virtual inertia control for inverter-interfacing DGs in microgrids,” IEEE Syst. J., vol. 17, no. 2, pp. 2122–2132, 2023, doi: 10.1109/JSYST.2022.3222262.",
   oboreh: "O. Oboreh-Snapps, B. She, S. Fahad, H. Chen, J. Kimball, F. Li, H. Cui and R. Bo, “Virtual synchronous generator control using twin delayed deep deterministic policy gradient method,” IEEE Trans. Energy Convers., vol. 39, no. 1, pp. 214–228, 2024, doi: 10.1109/TEC.2023.3309955.",
   lij: "J. Li, C. Liu, H. Liu, H. Liu, L. Shao and L. Zhu, “Adaptive VSG control method based on reinforcement learning strategy optimization,” Electr. Power Syst. Res., vol. 257, 112997, 2026, doi: 10.1016/j.epsr.2026.112997.",
@@ -183,20 +183,20 @@ C.push(H1("II. Related Work"));
 C.push(P(`Rule-based adaptive VSGs change the inertia and damping with the sign and size of the frequency deviation and its derivative. Alipoor et al. ${cite("alipoor")} switch between two inertia values depending on whether the rotor accelerates away from or towards nominal speed; Li et al. ${cite("li17")} add inertia while the deviation grows and damping in proportion to it; later work optimises the gains ${cite("shi")} or bounds them by the state of charge of the storage ${cite("han")}. Learning-based schedulers replace these rules by a policy trained with DDPG ${cite("afifi")}, soft actor-critic ${cite("lu", "criollo")} or TD3 ${cite("egbomwan", "oboreh", "lij", "egbomwan25")}. ${tref("lit")} lists the test conditions and the results these studies report, each against its own reference.`));
 C.push(P(`The reported reductions of the frequency deviation range from 33 % to about 90 % and are measured against fixed-parameter VSGs, rule-based adaptive VSGs or PI and MPC controllers. How these references are set matters: in ${cite("oboreh")}, for example, all controllers start from the minimum of the agent's action range, and the authors note that a fixed VSG would need considerable tuning effort to respond well. Because systems, disturbances and baselines differ, the table cannot rank the controllers; it shows how strongly a reported gain depends on its reference. This motivates the protocol of Section V: tuned baselines, held-out test data, several seeds and an oracle bound.`));
 // rows checked against the cited paper
-const LIT_CHECKED = new Set([0, 1, 4, 5, 6, 7, 8]);   // not yet checked: 2 (Han), 3 (Lu)
+const LIT_CHECKED = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]);
 C.push(...TABLE("lit", "Test conditions and reported results of related studies (each against its own reference)",
   ["Ref.", "Test system", "Validation", "Reference controller", "Reported result"],
   [[`${cite("li17")} rule`, "Single VSG, 50 kW load shedding", "Simulink", "Constant parameters", "Δf 0.75 → 0.45 Hz"],
    [`${cite("shi")} rule`, "Grid-connected VSG, 15 kW step", "Simulink", "Fixed J, D", "Δf 0.5 → 0.2 Hz"],
-   [`${cite("han")} rule`, "PV–storage microgrid, 60 kW", "PLECS + HIL", "Constant inertia", "Frequency dip −13 to −55 %"],
-   [`${cite("lu")} SAC`, "100 kW VSG, 0 → 20 kW step", "Simulink", "Fixed VSG", "Δf 0.35 → 0.21 Hz"],
+   [`${cite("han")} rule`, "PV–storage microgrid, 20–60 kW steps", "PLECS + HIL", "Conventional VSG", "Frequency deviation −13 to −55 %"],
+   [`${cite("lu")} SAC`, "100 kW VSG, 0 → 20 kW step", "Simulink", "Fixed, linear adaptive, fuzzy, DDPG", "Δf 0.35 → 0.21 Hz"],
    [`${cite("egbomwan")} TD3`, "IEEE 34-node feeder, 3 DGs", "Simulink", "PI", "Frequency deviation −56.6 %"],
    [`${cite("oboreh")} TD3`, "Banshee feeder (PV, BESS), MW", "Simulink + RTDS", "Fixed, fuzzy, DDPG", "Graphical only"],
    [`${cite("egbomwan25")} PINN+TD3`, "IEEE 34/39-bus, 4 × 2 MW DGs", "Simulink", "PI, MPC", "max |Δf| 0.062 (PI), 0.021 (MPC) → 0.006 Hz"],
    [`${cite("criollo")} SAC`, "Two-area model, PV–wind–diesel", "Simulink (low order)", "PID", "RoCoF −37.23 %"],
    [`${cite("lij")} TD3`, "380 V VSG, 0 → 50 kW step", "Simulink", "Fixed, linear adaptive, RBF, DDPG", "Δf 1.00 → 0.67 Hz"],
    ["This study", "IEEE 33-bus, 4.9 MVA diesel, measured load, 200 test scenarios", "Phasor model", "Validation-tuned fixed VSG and four tuned rules, 5 seeds", `Objective not improved; |Δf|max −${f1(nadirRed)} %`]].map((r, i) => (i < 9 && !LIT_CHECKED.has(i)) ? r.map((c) => HL(c)) : r),
-  [1300, 2500, 1500, 2300, 2039], "Values are quoted from the cited works (yellow: not yet checked against the paper); 50 Hz and 60 Hz systems of different size are included, so rows are not directly comparable."));
+  [1300, 2500, 1500, 2300, 2039], "Values are quoted from the cited works; 50 Hz and 60 Hz systems of different size are included, so rows are not directly comparable."));
 C.push(P(`${tref("novel")} states what this paper adds to the authors' earlier single-bus studies.`));
 C.push(...TABLE("novel", "What this study adds to the authors' earlier work", ["Aspect", `Earlier studies ${cite("khanTrec", "khanIremos", "khanIrea")}`, "This study"], [
   ["Network", "Single bus; converter-only [" + (order.indexOf("khanTrec") + 1) + "], [" + (order.indexOf("khanIremos") + 1) + "] or diesel + VSG [" + (order.indexOf("khanIrea") + 1) + "]", "IEEE 33-bus feeder, line impedances, voltage dynamics"],
@@ -415,7 +415,6 @@ C.push(BIO("Anant Oonsivilai received the B.Eng. degree in Electrical Engineerin
 
 // ---------- title block ----------
 const CHECK = [
-  "Related work (Section II, Table I): the rows of Han et al. 2023 and Lu and Zhuan 2024 (yellow) are not yet checked against the papers.",
   "Update the status of the three earlier papers of the authors in the references.",
   "Add the public code and data link and the photographs of both authors.",
   "Check the IREA author guidelines for the page limit, figure resolution and reference style.",
