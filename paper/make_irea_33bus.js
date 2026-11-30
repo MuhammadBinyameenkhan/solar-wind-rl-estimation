@@ -396,14 +396,24 @@ C.push(H1("Authors’ information"));
 C.push(AI({ t: "1", sup: true }, "School of Electrical Engineering, Institute of Engineering, Suranaree University of Technology, 111 University Avenue, Suranaree Sub-district, Mueang Nakhon Ratchasima District, Nakhon Ratchasima 30000, Thailand."));
 // e-mail kept out of the repository: set CORR_EMAIL when building (e.g. CORR_EMAIL=name@example.com node paper/make_irea_33bus.js)
 C.push(AI("Corresponding author: Muhammad Binyameen Khan, E-mail: ", process.env.CORR_EMAIL ? process.env.CORR_EMAIL : TODO("e-mail: build with CORR_EMAIL set"), ", postal address as in affiliation 1."));
-C.push(AI(TODO("insert a passport-size photograph before each biography")));
+// author photographs are kept out of the repository: pass their paths when building
+// (PHOTO_KHAN=... PHOTO_OONSIVILAI=... node paper/make_irea_33bus.js); PNG or JPEG, portrait 3:4
+const PHOTO = (env) => {
+  const f = process.env[env];
+  if (!f) return AI(TODO("insert a passport-size photograph"));
+  const type = /\.png$/i.test(f) ? "png" : "jpg";
+  return new Paragraph({ spacing: { before: 120, after: 60 }, children: [new ImageRun({ type, data: fs.readFileSync(f),
+    transformation: { width: 90, height: 120 }, altText: { title: "Author photograph", description: "Author photograph", name: "photo" } })] });
+};
 const BIO = (b) => { const [n1, n2, ...rest] = b.split(" "); const n = n1 === "Muhammad" ? 3 : 2; const w = b.split(" "); return AI({ t: w.slice(0, n).join(" ") + " ", b: true }, w.slice(n).join(" ")); };
+C.push(PHOTO("PHOTO_KHAN"));
 C.push(BIO("Muhammad Binyameen Khan received his bachelor’s degree in Electrical Engineering from ISRA University, Islamabad, Pakistan, and is currently pursuing the M.Sc. degree in Electrical Engineering at Suranaree University of Technology, Thailand. He has more than three years of field experience in solar PV installation and grid-connected inverter systems. His research interests include deep reinforcement learning for power systems, grid-forming converter control and virtual inertia in low-inertia microgrids."));
+C.push(PHOTO("PHOTO_OONSIVILAI"));
 C.push(BIO("Anant Oonsivilai received the B.Eng. degree in Electrical Engineering from Khon Kaen University, Thailand, the M.Eng. degree in Electrical Engineering from King Mongkut’s University of Technology North Bangkok, Thailand, and the Ph.D. degree in Electrical and Computer Engineering from Dalhousie University, Canada. He is currently an Associate Professor at Suranaree University of Technology and a Senior Fellow of the Higher Education Academy (SFHEA). His research interests include electrical power systems, renewable energy, artificial intelligence, dynamic and stability analysis, and optimization."));
 
 // ---------- title block ----------
 const CHECK = [
-  "Insert the photographs of both authors.",
+  "Insert the photograph of Anant Oonsivilai (build with PHOTO_OONSIVILAI set).",
   "Check the IREA author guidelines for the page limit, figure resolution and reference style.",
 ];
 const HEAD = [
