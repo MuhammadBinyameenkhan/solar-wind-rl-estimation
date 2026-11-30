@@ -1,0 +1,50 @@
+0 of 20 scores re-used, 20 to run
+  adaptive_dir|k_d=0,k_h=0: val return -48.186
+  adaptive_dir|k_d=30,k_h=0: val return -48.567
+  adaptive_dir|k_d=60,k_h=0: val return -50.061
+  adaptive_dir|k_d=120,k_h=0: val return -53.066
+  adaptive_dir|k_d=240,k_h=0: val return -54.188
+  adaptive_dir|k_d=0,k_h=2: val return -48.546
+  adaptive_dir|k_d=30,k_h=2: val return -48.810
+  adaptive_dir|k_d=60,k_h=2: val return -50.474
+  adaptive_dir|k_d=120,k_h=2: val return -52.730
+  adaptive_dir|k_d=240,k_h=2: val return -54.083
+  adaptive_dir|k_d=0,k_h=4: val return -49.079
+  adaptive_dir|k_d=30,k_h=4: val return -48.926
+  adaptive_dir|k_d=60,k_h=4: val return -51.079
+  adaptive_dir|k_d=120,k_h=4: val return -53.105
+  adaptive_dir|k_d=240,k_h=4: val return -54.712
+  adaptive_dir|k_d=0,k_h=8: val return -49.621
+  adaptive_dir|k_d=30,k_h=8: val return -49.340
+  adaptive_dir|k_d=60,k_h=8: val return -51.356
+  adaptive_dir|k_d=120,k_h=8: val return -53.690
+  adaptive_dir|k_d=240,k_h=8: val return -55.534
+  controller   k_h     k_d  val_return  val_return_sd  nadir_hz  collapse_rate
+adaptive_dir 0.000   0.000     -48.186         22.821     0.473          0.000
+adaptive_dir 0.000  30.000     -48.567         22.676     0.473          0.000
+adaptive_dir 0.000  60.000     -50.061         23.389     0.473          0.000
+adaptive_dir 0.000 120.000     -53.066         25.595     0.473          0.000
+adaptive_dir 0.000 240.000     -54.188         25.985     0.473          0.000
+adaptive_dir 2.000   0.000     -48.546         22.880     0.454          0.000
+adaptive_dir 2.000  30.000     -48.810         22.813     0.454          0.000
+adaptive_dir 2.000  60.000     -50.474         23.379     0.453          0.000
+adaptive_dir 2.000 120.000     -52.730         24.607     0.453          0.000
+adaptive_dir 2.000 240.000     -54.083         25.113     0.453          0.000
+adaptive_dir 4.000   0.000     -49.079         23.080     0.441          0.000
+adaptive_dir 4.000  30.000     -48.926         22.897     0.439          0.000
+adaptive_dir 4.000  60.000     -51.079         23.707     0.439          0.000
+adaptive_dir 4.000 120.000     -53.105         24.725     0.439          0.000
+adaptive_dir 4.000 240.000     -54.712         25.374     0.439          0.000
+adaptive_dir 8.000   0.000     -49.621         23.105     0.432          0.000
+adaptive_dir 8.000  30.000     -49.340         22.877     0.426          0.000
+adaptive_dir 8.000  60.000     -51.356         23.829     0.426          0.000
+adaptive_dir 8.000 120.000     -53.690         24.753     0.425          0.000
+adaptive_dir 8.000 240.000     -55.534         25.482     0.425          0.000
+wrote /home/user/solar-wind-rl-estimation/study3_ieee33/results/tuning/tune_val_adaptive_dir_li2017.csv
+
+# paste into the config under eval:
+baseline_params:
+  adaptive_dir:
+    k_h: 0.0
+    k_d: 0.0
+
