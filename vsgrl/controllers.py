@@ -11,7 +11,7 @@ adaptive_rocof  self-adaptive VSG: H and D grow with |RoCoF| and |Δf| (common i
                 adaptive-VSG literature; gains chosen once on the validation split)
 adaptive_dir    direction-aware self-adaptive VSG (rule of the self-adaptive inertia and damping
                 combination control, Li et al. 2017): H grows with |RoCoF| only while the frequency
-                moves away from nominal, D grows with |Δf|
+                moves away from nominal, D grows with |Δf| only while it returns (Li et al. eqs. 3-4)
 fuzzy           fuzzy-logic (H, D) scheduler: zero-order Sugeno rule base on (Δf, RoCoF) with
                 triangular N/Z/P sets; input scales = grid-code band and RoCoF limit; output gains
                 tuned on the validation split
@@ -141,21 +141,29 @@ class AdaptiveRocofVSG(BaseController):
 
 
 class AdaptiveDirectionalVSG(BaseController):
-    """H = H0 + k_h |RoCoF| while Δf·RoCoF > 0 (frequency moving away) and |Δf| > thr, else H0;
-    D = D0 + k_d |Δf|. Units: k_h in s per Hz/s, k_d in pu per Hz."""
+    """Self-adaptive inertia and damping combination control (SAIDC), Li et al., IEEE Trans. Energy
+    Convers. 32(1):397-398, 2017, eqs. (3)-(4):
+      H = H0 + k_h |RoCoF|  if Δf·RoCoF > 0 and |RoCoF| > M_j, else H0   (frequency moving away)
+      D = D0 + k_d |Δf|     if Δf·RoCoF < 0 and |RoCoF| > M_d, else D0   (frequency returning)
+    Thresholds from Li et al., Table II (M_j = 2.5 rad/s², M_d = 1 rad/s²), converted to Hz/s.
+    Units: k_h in s per Hz/s, k_d in pu per Hz (tuned on validation)."""
     name = "adaptive_dir"
+    M_J_HZ_S = 2.5 / (2.0 * np.pi)
+    M_D_HZ_S = 1.0 / (2.0 * np.pi)
 
-    def __init__(self, cfg, env, k_h=0.0, k_d=0.0, thr_hz=0.01, **_):
+    def __init__(self, cfg, env, k_h=0.0, k_d=0.0, **_):
         super().__init__(cfg, env)
         _tuned_base(self, cfg)
         gc = cfg["system"]["grid_code"]
-        self.k_h, self.k_d, self.thr = k_h, k_d, thr_hz
+        self.k_h, self.k_d = k_h, k_d
         self.rs, self.fs = gc["rocof_limit_hz_s"], gc["f_target_hz"]
 
     def params(self, obs):
         df_hz, rocof_hz = obs[0] * self.fs, obs[1] * self.rs
-        away = df_hz * rocof_hz > 0.0 and abs(df_hz) > self.thr
-        return self.H0 + (self.k_h * abs(rocof_hz) if away else 0.0), self.D0 + self.k_d * abs(df_hz), self.a0
+        s = df_hz * rocof_hz
+        H = self.H0 + (self.k_h * abs(rocof_hz) if s > 0.0 and abs(rocof_hz) > self.M_J_HZ_S else 0.0)
+        D = self.D0 + (self.k_d * abs(df_hz) if s < 0.0 and abs(rocof_hz) > self.M_D_HZ_S else 0.0)
+        return H, D, self.a0
 
 
 class FuzzyVSG(BaseController):
