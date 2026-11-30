@@ -62,8 +62,8 @@ const REF = {
   henderson: "P. Henderson, R. Islam, P. Bachman, J. Pineau, D. Precup and D. Meger, “Deep reinforcement learning that matters,” in Proc. AAAI Conf. Artificial Intelligence, 2018.",
   agarwal: "R. Agarwal, M. Schwarzer, P. S. Castro, A. Courville and M. G. Bellemare, “Deep reinforcement learning at the edge of the statistical precipice,” in Advances in Neural Information Processing Systems, vol. 34, pp. 29304–29320, 2021.",
   khanTrec: "M. B. Khan, A. Srikaew, T. Ratniyomchai, J. Polprasert and A. Oonsivilai, “Reinforcement learning based virtual synchronous generator control for a low inertia solar–wind–BESS microgrid: A converter headroom-feasible approach,” accepted for presentation at the 19th TREC (TREC-19), Yala, Thailand, Dec. 8–10, 2026.",
-  khanIremos: "M. B. Khan, P. Pao-La-Or, A. Srikaew, T. Ratniyomchai, J. Polprasert and A. Oonsivilai, “Headroom-feasible adaptive virtual synchronous generator control with deep reinforcement learning: A multi-seed comparison with tuned controllers,” submitted. [AUTHOR: update status]",
-  khanIrea: "M. B. Khan, P. Pao-La-Or, A. Srikaew, T. Ratniyomchai, J. Polprasert and A. Oonsivilai, “Bounding the benefit of learned virtual-inertia scheduling in a hybrid diesel–PV–wind–BESS microgrid: Oracle analysis, headroom projection and circuit-level validation,” submitted to Int. J. Eng. Appl. (IREA). [AUTHOR: update status]",
+  khanIremos: "M. B. Khan, P. Pao-La-Or, A. Srikaew, T. Ratniyomchai, J. Polprasert and A. Oonsivilai, “Headroom-feasible adaptive virtual synchronous generator control with deep reinforcement learning: A multi-seed comparison with tuned controllers,” manuscript in preparation.",
+  khanIrea: "M. B. Khan, P. Pao-La-Or, A. Srikaew, T. Ratniyomchai, J. Polprasert and A. Oonsivilai, “Bounding the benefit of learned virtual-inertia scheduling in a hybrid diesel–PV–wind–BESS microgrid: Oracle analysis, headroom projection and circuit-level validation,” manuscript in preparation.",
   baran: "M. E. Baran and F. F. Wu, “Network reconfiguration in distribution systems for loss reduction and load balancing,” IEEE Trans. Power Del., vol. 4, no. 2, pp. 1401–1407, 1989.",
   matpower: "R. D. Zimmerman, C. E. Murillo-Sánchez and R. J. Thomas, “MATPOWER: Steady-state operations, planning, and analysis tools for power systems research and education,” IEEE Trans. Power Syst., vol. 26, no. 1, pp. 12–19, 2011.",
   pandapower: "L. Thurner et al., “pandapower—An open-source Python tool for convenient modeling, analysis, and optimization of electric power systems,” IEEE Trans. Power Syst., vol. 33, no. 6, pp. 6510–6521, 2018.",
@@ -415,7 +415,6 @@ C.push(BIO("Anant Oonsivilai received the B.Eng. degree in Electrical Engineerin
 
 // ---------- title block ----------
 const CHECK = [
-  "Update the status of the three earlier papers of the authors in the references.",
   "Add the public code and data link and the photographs of both authors.",
   "Check the IREA author guidelines for the page limit, figure resolution and reference style.",
 ];
