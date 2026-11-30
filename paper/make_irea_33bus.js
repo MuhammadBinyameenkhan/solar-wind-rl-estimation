@@ -409,11 +409,10 @@ const BIO = (b) => { const [n1, n2, ...rest] = b.split(" "); const n = n1 === "M
 C.push(PHOTO("PHOTO_KHAN"));
 C.push(BIO("Muhammad Binyameen Khan received his bachelor’s degree in Electrical Engineering from ISRA University, Islamabad, Pakistan, and is currently pursuing the M.Sc. degree in Electrical Engineering at Suranaree University of Technology, Thailand. He has more than three years of field experience in solar PV installation and grid-connected inverter systems. His research interests include deep reinforcement learning for power systems, grid-forming converter control and virtual inertia in low-inertia microgrids."));
 C.push(PHOTO("PHOTO_OONSIVILAI"));
-C.push(BIO("Anant Oonsivilai received the B.Eng. degree in Electrical Engineering from Khon Kaen University, Thailand, the M.Eng. degree in Electrical Engineering from King Mongkut’s University of Technology North Bangkok, Thailand, and the Ph.D. degree in Electrical and Computer Engineering from Dalhousie University, Canada. He is currently an Associate Professor at Suranaree University of Technology and a Senior Fellow of the Higher Education Academy (SFHEA). His research interests include electrical power systems, renewable energy, artificial intelligence, dynamic and stability analysis, and optimization."));
+C.push(BIO("Anant Oonsivilai received the B.Eng. degree in Electrical Engineering from Khon Kaen University, Thailand, the M.Eng. degree in Electrical Engineering from King Mongkut’s University of Technology North Bangkok, Thailand, and the Ph.D. degree in Electrical and Computer Engineering from Dalhousie University, Canada. He is currently an Associate Professor at Suranaree University of Technology. His research interests include electrical power systems, renewable energy, artificial intelligence, dynamic and stability analysis, and optimization."));
 
 // ---------- title block ----------
 const CHECK = [
-  "Insert the photograph of Anant Oonsivilai (build with PHOTO_OONSIVILAI set).",
   "Check the IREA author guidelines for the page limit, figure resolution and reference style.",
 ];
 const HEAD = [
