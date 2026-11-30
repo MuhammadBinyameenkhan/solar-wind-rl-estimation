@@ -377,6 +377,8 @@ C.push(P(`We tested TD3 and DDPG on an islanded IEEE 33-bus feeder with a publis
 // =================================================================== back matter
 C.push(H1("Acknowledgements"));
 C.push(P("This work was supported by the Vidhetbundit Scholarship, Suranaree University of Technology, Thailand."));
+C.push(H1("Competing Interests"));
+C.push(P("The authors declare no competing interests."));
 C.push(H1("Data and Code Availability"));
 C.push(P("The code and data that support the findings of this study are available from the corresponding author upon reasonable request. ERA5 data: Copernicus Climate Change Service; solar data: NASA POWER Project; load data: EGAT system data [", String(order.indexOf("egat") + 1), "]."));
 C.push(H1("References"));
@@ -412,13 +414,8 @@ C.push(PHOTO("PHOTO_OONSIVILAI"));
 C.push(BIO("Anant Oonsivilai received the B.Eng. degree in Electrical Engineering from Khon Kaen University, Thailand, the M.Eng. degree in Electrical Engineering from King Mongkut’s University of Technology North Bangkok, Thailand, and the Ph.D. degree in Electrical and Computer Engineering from Dalhousie University, Canada. He is currently an Associate Professor at Suranaree University of Technology. His research interests include electrical power systems, renewable energy, artificial intelligence, dynamic and stability analysis, and optimization."));
 
 // ---------- title block ----------
-const CHECK = [
-  "Check the IREA author guidelines for the page limit, figure resolution and reference style.",
-];
+
 const HEAD = [
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: runs([{ t: "CHECKLIST (delete before submission)", b: true, hl: true }], 22) }),
-  ...CHECK.map((t, i) => new Paragraph({ spacing: { after: 60 }, indent: { left: 340, hanging: 340 }, children: runs([{ t: `${i + 1}. ${t}`, hl: true }], 18) })),
-  new Paragraph({ spacing: { after: 400 }, children: [] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [new TextRun({ font: FONT, size: 32,
     text: "Is Reinforcement Learning Needed for Virtual Synchronous Generator Tuning? An Oracle-Bounded Comparison of TD3, DDPG and Tuned Adaptive Controllers on an Islanded IEEE 33-Bus Microgrid" })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: runs(["Muhammad Binyameen Khan", { t: "1", sup: true }, ", Anant Oonsivilai", { t: "1", sup: true }], 24) }),
